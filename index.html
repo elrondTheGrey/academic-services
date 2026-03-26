@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henry's Academic Services</title>
+  <meta name="description" content="Professional academic assistance — presentations, assignments, essays and more." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  HOW TO EDIT THIS WEBSITE — QUICK REFERENCE                 ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║                                                              ║
+  ║  BUSINESS NAME   → Search: "Henry's Academic Services"      ║
+  ║                    Also update the TRANSLATIONS object in   ║
+  ║                    the <script> for footer.copy keys.       ║
+  ║                                                              ║
+  ║  CONTACT EMAIL   → Search: "henrybru10@gmail.com"           ║
+  ║                                                              ║
+  ║  WHATSAPP NUMBER → Search: "wa.me/1234567890"               ║
+  ║                    Format: https://wa.me/<countrycode+num>  ║
+  ║                    e.g. +49 151 12345678 → wa.me/4915112345678
+  ║                                                              ║
+  ║  PRICES          → Search: "PRICING" in this file           ║
+  ║                                                              ║
+  ║  ALL TEXT (EN+DE)→ Scroll to "TRANSLATIONS" in the <script> ║
+  ║                    Every visible string is there — edit     ║
+  ║                    both the "en" and "de" blocks.           ║
+  ║                                                              ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  EMAILJS SETUP                                               ║
+  ║  1. Create free account at https://www.emailjs.com          ║
+  ║  2. Add New Service → Gmail → connect henrybru10@gmail.com  ║
+  ║     → note your SERVICE ID                                  ║
+  ║  3. Email Templates → Create New Template                   ║
+  ║     Use these variables in the template body:               ║
+  ║       {{from_name}}   full name                             ║
+  ║       {{grade}}       grade / class                         ║
+  ║       {{service}}     service category                      ║
+  ║       {{subject}}     school subject                        ║
+  ║       {{description}} what they need                        ║
+  ║       {{deadline}}    deadline date                         ║
+  ║       {{priority}}    Normal or Urgent / Normal oder Dringend
+  ║     Set "To Email" → henrybru10@gmail.com                   ║
+  ║     Note your TEMPLATE ID                                   ║
+  ║  4. Account → Public Key → copy it                          ║
+  ║  5. Paste all three below (search "EMAILJS CONFIG")         ║
+  ╚══════════════════════════════════════════════════════════════╝
+  -->
+
+  <style>
+    /* ── CUSTOM PROPERTIES ── edit colors here ── */
+    :root {
+      --navy-900: #060c1a;
+      --navy-800: #0b1428;
+      --navy-700: #111e38;
+      --navy-600: #172647;
+      --gold:     #c9a84c;
+      --gold-lt:  #e8c96a;
+      --white:    #f5f7ff;
+      --grey-200: #c8cfe0;
+      --grey-400: #8896b0;
+      --danger:   #e05555;
+      --success:  #3ecf8e;
+      --font-body:    'Inter', sans-serif;
+      --font-heading: 'Playfair Display', serif;
+      --section-pad:  100px 0;
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--navy-900); color: var(--white); line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-lt); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-family: var(--font-heading); font-size: clamp(28px, 4vw, 42px); line-height: 1.2; color: var(--white); margin-bottom: 16px; }
+    .section-sub { font-size: 17px; color: var(--grey-200); max-width: 560px; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 0; transition: background 0.3s, box-shadow 0.3s; }
+    .navbar.scrolled { background: rgba(6,12,26,0.96); box-shadow: 0 2px 20px rgba(0,0,0,0.5); backdrop-filter: blur(12px); }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-logo { font-family: var(--font-heading); font-size: 20px; color: var(--gold); font-weight: 700; white-space: nowrap; }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--grey-200); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-cta { background: var(--gold) !important; color: var(--navy-900) !important; padding: 9px 20px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--gold-lt) !important; }
+
+    /* Language toggle button */
+    .lang-toggle {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      font-family: var(--font-body);
+    }
+    .lang-toggle:hover { background: rgba(201,168,76,0.22); }
+    .lang-toggle .lang-flag { font-size: 16px; line-height: 1; }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    /* ── HERO ── */
+    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 120px 0 80px; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+    .hero::after { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 65%); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-lt); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; }
+    .hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(38px, 6vw, 72px); line-height: 1.1; margin-bottom: 24px; }
+    .hero-title .accent { color: var(--gold); }
+    .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--grey-200); max-width: 560px; margin-bottom: 40px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; border: none; text-decoration: none; font-family: var(--font-body); }
+    .btn-primary { background: var(--gold); color: var(--navy-900); }
+    .btn-primary:hover { background: var(--gold-lt); color: var(--navy-900); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-lt); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+    .hero-stat-num { font-family: var(--font-heading); font-size: 32px; color: var(--gold); line-height: 1; }
+    .hero-stat-label { font-size: 13px; color: var(--grey-400); margin-top: 4px; }
+
+    /* ── SERVICES ── */
+    .services { padding: var(--section-pad); background: var(--navy-800); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 56px; }
+    .service-card { background: var(--navy-700); border: 1px solid rgba(201,168,76,0.12); border-radius: var(--radius-lg); padding: 32px 28px; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+    .service-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+    .service-icon { font-size: 36px; margin-bottom: 18px; line-height: 1; }
+    .service-name { font-family: var(--font-heading); font-size: 20px; color: var(--white); margin-bottom: 10px; }
+    .service-desc { font-size: 14px; color: var(--grey-400); line-height: 1.7; }
+    .service-tag { display: inline-block; margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,0.1); padding: 4px 10px; border-radius: 6px; }
+
+    /* ── WHY ── */
+    .why { padding: var(--section-pad); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 16px; }
+    .why-points { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+    .why-point { display: flex; gap: 18px; align-items: flex-start; }
+    .why-icon { flex-shrink: 0; width: 44px; height: 44px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .why-point-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .why-point-text { font-size: 14px; color: var(--grey-400); line-height: 1.65; }
+    .why-card { background: var(--navy-700); border: 1px solid rgba(201,168,76,0.18); border-radius: var(--radius-lg); padding: 36px; }
+    .why-card-quote { font-family: var(--font-heading); font-size: 52px; color: var(--gold); line-height: 1; margin-bottom: 12px; opacity: 0.6; }
+    .why-card-text { font-size: 16px; color: var(--grey-200); line-height: 1.75; font-style: italic; }
+    .why-card-author { margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--gold); }
+
+    /* ── ORDER ── */
+    .order { padding: var(--section-pad); background: var(--navy-800); }
+    .order-inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start; }
+    .order-info { position: sticky; top: 100px; }
+    .order-info .section-sub { margin-bottom: 32px; }
+    .cash-banner { background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.06)); border: 2px solid var(--gold); border-radius: var(--radius); padding: 20px 22px; margin-top: 32px; }
+    .cash-banner-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--gold-lt); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .cash-banner-title .icon { font-size: 20px; }
+    .cash-banner p { font-size: 13px; color: var(--grey-200); line-height: 1.6; }
+    .cash-banner strong { color: var(--gold-lt); }
+    .order-form { background: var(--navy-700); border: 1px solid rgba(201,168,76,0.15); border-radius: var(--radius-lg); padding: 40px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--grey-200); margin-bottom: 8px; letter-spacing: 0.3px; }
+    .form-group label .req { color: var(--gold); margin-left: 3px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--navy-600); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 9px; color: var(--white); font-family: var(--font-body); font-size: 14px; padding: 12px 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--grey-400); }
+    .form-group select option { background: var(--navy-700); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    /* Date field hint */
+    .date-hint { font-size: 11px; color: var(--grey-400); margin-top: 5px; }
+    /* Priority */
+    .priority-group { display: flex; gap: 12px; }
+    .priority-opt { flex: 1; }
+    .priority-opt input[type="radio"] { display: none; }
+    .priority-opt label { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.1); background: var(--navy-600); cursor: pointer; transition: border-color 0.2s, background 0.2s; font-size: 13px; font-weight: 600; color: var(--grey-200); text-align: center; margin: 0; }
+    .priority-opt label .pri-icon { font-size: 22px; line-height: 1; }
+    .priority-opt label .pri-note { font-size: 11px; font-weight: 400; color: var(--grey-400); }
+    .priority-opt input[type="radio"]:checked + label { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold-lt); }
+    .priority-opt input[type="radio"]:checked + label .pri-note { color: var(--gold); }
+    /* Checkbox */
+    .check-group { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; padding: 16px; background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 9px; }
+    .check-group input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; accent-color: var(--gold); cursor: pointer; }
+    .check-group label { font-size: 13px; color: var(--grey-200); cursor: pointer; margin: 0; }
+    .check-group label strong { color: var(--gold-lt); }
+    /* Submit */
+    .btn-submit { width: 100%; justify-content: center; padding: 16px; font-size: 16px; border-radius: 10px; background: var(--gold); color: var(--navy-900); font-weight: 700; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; font-family: var(--font-body); }
+    .btn-submit:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,168,76,0.3); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .form-msg { display: none; padding: 14px 18px; border-radius: 9px; font-size: 14px; font-weight: 500; margin-bottom: 20px; }
+    .form-msg.success { display: block; background: rgba(62,207,142,0.1); border: 1px solid var(--success); color: var(--success); }
+    .form-msg.error { display: block; background: rgba(224,85,85,0.1); border: 1px solid var(--danger); color: var(--danger); }
+
+    /* ── FAQ ── */
+    .faq { padding: var(--section-pad); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 52px; }
+    .faq-item { background: var(--navy-700); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s; }
+    .faq-item:hover { border-color: rgba(201,168,76,0.3); }
+    .faq-q { width: 100%; background: none; border: none; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--white); text-align: left; gap: 16px; }
+    .faq-q .faq-arrow { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: rgba(201,168,76,0.12); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--gold); transition: transform 0.3s, background 0.2s; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); background: rgba(201,168,76,0.25); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; padding: 0 26px; }
+    .faq-a-inner { font-size: 14px; color: var(--grey-400); line-height: 1.75; padding-bottom: 22px; }
+    .faq-a-inner strong { color: var(--gold-lt); }
+    .faq-item.open .faq-a { max-height: 500px; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--navy-900); border-top: 1px solid rgba(255,255,255,0.06); padding: 64px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .footer-brand .nav-logo { font-size: 22px; display: inline-block; margin-bottom: 14px; }
+    .footer-brand p { font-size: 14px; color: var(--grey-400); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { font-size: 14px; color: var(--grey-400); margin-bottom: 10px; }
+    .footer-col ul a { color: var(--grey-400); transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold-lt); }
+    .contact-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--grey-400); margin-bottom: 12px; }
+    .contact-item .ci-icon { width: 32px; height: 32px; background: rgba(201,168,76,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 13px; color: var(--grey-400); }
+    .footer-bottom .gold { color: var(--gold); }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 900; }
+    .wa-float a { display: flex; align-items: center; gap: 10px; background: #25d366; color: #fff !important; padding: 13px 20px 13px 16px; border-radius: 50px; font-size: 14px; font-weight: 700; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.2s, box-shadow 0.2s; }
+    .wa-float a:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(37,211,102,0.55); }
+    .wa-float .wa-icon { font-size: 22px; line-height: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .order-inner { grid-template-columns: 1fr; }
+      .order-info { position: static; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      :root { --section-pad: 72px 0; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; background: var(--navy-900); padding: 80px 32px 40px; gap: 24px; z-index: 998; }
+      .nav-links.open a { font-size: 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .order-form { padding: 28px 22px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .wa-float a .wa-label { display: none; }
+      .wa-float a { padding: 14px; border-radius: 50%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <!-- BUSINESS NAME: change here and in footer below -->
+    <div class="nav-logo">Henry's <span>Academic Services</span></div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#why"      data-i18n="nav.why">Why Us</a></li>
+      <li><a href="#order"    data-i18n="nav.order">Order</a></li>
+      <li><a href="#faq"      data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#order" class="nav-cta" data-i18n="nav.cta">Place Order</a></li>
+      <!-- Language toggle inside mobile menu -->
+      <li class="lang-li-mobile" style="display:none;">
+        <button class="lang-toggle" id="langToggleMobile" onclick="toggleLang()">
+          <span class="lang-flag" id="langFlagMobile">🇩🇪</span>
+          <span id="langLabelMobile">Deutsch</span>
+        </button>
+      </li>
+    </ul>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <!-- Language toggle — desktop -->
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+        <span class="lang-flag" id="langFlag">🇩🇪</span>
+        <span id="langLabel">Deutsch</span>
+      </button>
+      <button class="nav-burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-badge reveal" data-i18n="hero.badge">Student Trusted · 100% Confidential</div>
+
+      <!-- Title uses data-i18n-html because it contains a <span class="accent"> -->
+      <h1 class="hero-title reveal reveal-delay-1" data-i18n-html="hero.title">
+        Academic Help,<br/>Done <span class="accent">Right.</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2" data-i18n="hero.sub">
+        Professional presentations, essays, assignments and more — delivered fast, discreetly, and at a price that makes sense for students.
+      </p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#order" class="btn btn-primary" data-i18n="hero.btn1">Place an Order</a>
+        <a href="#services" class="btn btn-outline" data-i18n="hero.btn2">See Services</a>
+      </div>
+
+      <!-- STATS — update numbers freely -->
+      <div class="hero-stats reveal reveal-delay-4">
+        <div>
+          <div class="hero-stat-num" data-i18n="hero.stat1.num">48h</div>
+          <div class="hero-stat-label" data-i18n="hero.stat1.label">Average turnaround</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-i18n="hero.stat2.num">100%</div>
+          <div class="hero-stat-label" data-i18n="hero.stat2.label">Confidential</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-i18n="hero.stat3.num">Cash</div>
+          <div class="hero-stat-label" data-i18n="hero.stat3.label">Only payment method</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-label reveal" data-i18n="services.label">What I Offer</p>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="services.title">Services</h2>
+    <p class="section-sub reveal reveal-delay-2" data-i18n="services.sub">
+      From a last-minute essay to a polished presentation — I handle it so you don't have to.
+    </p>
+
+    <div class="services-grid">
+      <!-- Edit service names, descriptions, and tags in the TRANSLATIONS object below -->
+
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <div class="service-name" data-i18n="s1.name">Presentations</div>
+        <p class="service-desc" data-i18n="s1.desc">Clean, well-structured slides with proper layout, visuals and speaker notes. PowerPoint or Google Slides.</p>
+        <span class="service-tag" data-i18n="s1.tag">PowerPoint · Slides</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">📝</div>
+        <div class="service-name" data-i18n="s2.name">Essays & Reports</div>
+        <p class="service-desc" data-i18n="s2.desc">Well-researched, properly formatted essays and written reports across all subjects and formats.</p>
+        <span class="service-tag" data-i18n="s2.tag">MLA · APA · Chicago</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">📚</div>
+        <div class="service-name" data-i18n="s3.name">Assignments</div>
+        <p class="service-desc" data-i18n="s3.desc">Worksheets, reading responses, short-answer tasks and general classwork completed thoroughly and on time.</p>
+        <span class="service-tag" data-i18n="s3.tag">Any Subject</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">🔢</div>
+        <div class="service-name" data-i18n="s4.name">Math Help</div>
+        <p class="service-desc" data-i18n="s4.desc">Step-by-step worked solutions for problem sets, test prep and homework from Algebra to Calculus.</p>
+        <span class="service-tag" data-i18n="s4.tag">Algebra · Calculus · Stats</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon">✏️</div>
+        <div class="service-name" data-i18n="s5.name">Other</div>
+        <p class="service-desc" data-i18n="s5.desc">Need something that doesn't fit the list? Reach out — if I can handle it, I will.</p>
+        <span class="service-tag" data-i18n="s5.tag">Ask Me</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     WHY CHOOSE ME
+══════════════════════════════════════════════════════════════ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <p class="section-label reveal" data-i18n="why.label">Why Choose Me</p>
+        <h2 class="section-title reveal reveal-delay-1" data-i18n-html="why.title">
+          The smartest way<br/>to handle your workload.
+        </h2>
+
+        <div class="why-points">
+          <!-- Edit trust points in TRANSLATIONS → why.p1–p4 -->
+
+          <div class="why-point reveal reveal-delay-1">
+            <div class="why-icon">⚡</div>
+            <div>
+              <div class="why-point-title" data-i18n="why.p1.title">Fast Turnaround</div>
+              <p class="why-point-text" data-i18n="why.p1.text">Most orders are completed within 24–48 hours. Need it sooner? Select Urgent and I'll prioritise your order.</p>
+            </div>
+          </div>
+
+          <div class="why-point reveal reveal-delay-2">
+            <div class="why-icon">🏆</div>
+            <div>
+              <div class="why-point-title" data-i18n="why.p2.title">Quality Work</div>
+              <p class="why-point-text" data-i18n="why.p2.text">Every piece is done carefully — no sloppy copy-paste. You get something you're genuinely proud to hand in.</p>
+            </div>
+          </div>
+
+          <div class="why-point reveal reveal-delay-3">
+            <div class="why-icon">🔒</div>
+            <div>
+              <div class="why-point-title" data-i18n="why.p3.title">Completely Confidential</div>
+              <p class="why-point-text" data-i18n="why.p3.text">Your name, your order, your details — stay between us. No gossip, no receipts, no traces.</p>
+            </div>
+          </div>
+
+          <div class="why-point reveal reveal-delay-4">
+            <div class="why-icon">💰</div>
+            <div>
+              <div class="why-point-title" data-i18n="why.p4.title">Affordable Pricing</div>
+              <!-- PRICING: add your prices in the translation strings below, e.g. "Essays from €5, presentations from €10." -->
+              <p class="why-point-text" data-i18n="why.p4.text">Priced for students, not corporations. Fair prices with no hidden fees. Cash only, always.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2">
+        <div class="why-card">
+          <div class="why-card-quote">"</div>
+          <!-- TESTIMONIAL: replace with a real one when you have it -->
+          <p class="why-card-text" data-i18n="why.testimonial">
+            Handed in a presentation I never would've had time to make myself. The slides looked genuinely professional and I got a great mark. Totally worth it.
+          </p>
+          <!-- TESTIMONIAL AUTHOR: update name/class -->
+          <p class="why-card-author" data-i18n="why.testimonial.author">— A classmate, Grade 11</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ORDER FORM
+══════════════════════════════════════════════════════════════ -->
+<section class="order" id="order">
+  <div class="container">
+    <div class="order-inner">
+
+      <!-- Info column -->
+      <div class="order-info">
+        <p class="section-label reveal" data-i18n="order.label">Place an Order</p>
+        <h2 class="section-title reveal reveal-delay-1" data-i18n="order.title">Ready to get started?</h2>
+        <p class="section-sub reveal reveal-delay-2" data-i18n="order.sub">
+          Fill in the form and I'll get back to you as soon as possible to confirm your order and arrange payment.
+        </p>
+
+        <!-- CASH ONLY BANNER -->
+        <div class="cash-banner reveal reveal-delay-3">
+          <div class="cash-banner-title">
+            <span class="icon">💵</span>
+            <span data-i18n="cash.title">Cash Only — No Exceptions</span>
+          </div>
+          <p data-i18n-html="cash.text">
+            <strong>All payments are in cash.</strong> I do not accept bank transfers, PayPal, Venmo, EFT, or any other payment method. Payment is arranged in person after order confirmation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <div class="order-form reveal reveal-delay-1">
+        <div class="form-msg" id="formSuccess"></div>
+        <div class="form-msg" id="formError"></div>
+
+        <form id="orderForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName"><span data-i18n="form.name.label">Full Name</span><span class="req">*</span></label>
+              <input type="text" id="fullName" name="from_name" data-i18n-placeholder="form.name.placeholder" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="grade"><span data-i18n="form.grade.label">Grade / Class</span><span class="req">*</span></label>
+              <input type="text" id="grade" name="grade" data-i18n-placeholder="form.grade.placeholder" placeholder="e.g. Grade 11 / 10B" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service"><span data-i18n="form.service.label">Service Category</span><span class="req">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected data-i18n-opt="form.service.default">Select a service…</option>
+                <option value="Presentation"  data-i18n-opt="form.service.opt1">Presentation</option>
+                <option value="Assignment"    data-i18n-opt="form.service.opt2">Assignment</option>
+                <option value="Essay"         data-i18n-opt="form.service.opt3">Essay</option>
+                <option value="Math Help"     data-i18n-opt="form.service.opt4">Math Help</option>
+                <option value="Other"         data-i18n-opt="form.service.opt5">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subject"><span data-i18n="form.subject.label">Subject</span><span class="req">*</span></label>
+              <input type="text" id="subject" name="subject" data-i18n-placeholder="form.subject.placeholder" placeholder="e.g. History, Chemistry, German" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description"><span data-i18n="form.desc.label">Description</span><span class="req">*</span></label>
+            <textarea id="description" name="description" data-i18n-placeholder="form.desc.placeholder" placeholder="Describe exactly what you need…" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <!-- DATE: uses DD.MM.YYYY text input (European format) -->
+              <label for="deadline"><span data-i18n="form.deadline.label">Deadline (DD.MM.YYYY)</span><span class="req">*</span></label>
+              <input
+                type="text"
+                id="deadline"
+                name="deadline"
+                data-i18n-placeholder="form.deadline.placeholder"
+                placeholder="DD.MM.YYYY"
+                maxlength="10"
+                autocomplete="off"
+                required
+              />
+              <p class="date-hint" data-i18n="form.deadline.hint">Format: day.month.year — e.g. 25.06.2025</p>
+            </div>
+            <div class="form-group">
+              <label><span data-i18n="form.priority.label">Priority</span><span class="req">*</span></label>
+              <div class="priority-group">
+                <div class="priority-opt">
+                  <input type="radio" name="priority" id="priNormal" value="Normal" checked />
+                  <label for="priNormal">
+                    <span class="pri-icon">🟢</span>
+                    <span data-i18n="form.priority.normal">Normal</span>
+                    <!-- PRICING: add normal price here if you want, e.g. "Standard price · €5+" -->
+                    <span class="pri-note" data-i18n="form.priority.normal.note">Standard price</span>
+                  </label>
+                </div>
+                <div class="priority-opt">
+                  <input type="radio" name="priority" id="priUrgent" value="Urgent" />
+                  <label for="priUrgent">
+                    <span class="pri-icon">🔴</span>
+                    <span data-i18n="form.priority.urgent">Urgent</span>
+                    <!-- PRICING: add urgent surcharge here, e.g. "+€3 · faster" -->
+                    <span class="pri-note" data-i18n="form.priority.urgent.note">Higher price · faster</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MANDATORY CASH CHECKBOX -->
+          <div class="check-group">
+            <input type="checkbox" id="cashCheck" required />
+            <label for="cashCheck" data-i18n-html="form.check">
+              <strong>I understand that payment is in cash only.</strong> I agree to pay in cash in person — no digital payments will be accepted.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-submit" id="submitBtn" data-i18n="form.submit">
+            Send Order Request →
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <p class="section-label reveal" data-i18n="faq.label">Got Questions?</p>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="faq.title">Frequently Asked</h2>
+
+    <div class="faq-grid">
+      <!-- FAQ text is set by applyLang() via data-i18n-faq attributes — edit in TRANSLATIONS below -->
+
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          <span data-i18n="faq.q1">How do I pay?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n-html="faq.a1"></div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q">
+          <span data-i18n="faq.q2">How long does it take?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n-html="faq.a2"></div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-q">
+          <span data-i18n="faq.q3">Is it confidential?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n-html="faq.a3"></div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-q">
+          <span data-i18n="faq.q4">What if I need something not on the list?</span>
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner" data-i18n-html="faq.a4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <!-- BUSINESS NAME in footer -->
+        <div class="nav-logo">Henry's <span>Academic Services</span></div>
+        <p data-i18n="footer.tagline">Professional academic assistance for students. Fast, confidential, and priced fairly.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.links">Quick Links</h4>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#why"      data-i18n="nav.why">Why Us</a></li>
+          <li><a href="#order"    data-i18n="nav.order">Order</a></li>
+          <li><a href="#faq"      data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <!-- CONTACT EMAIL: change henrybru10@gmail.com here -->
+        <div class="contact-item">
+          <span class="ci-icon">📧</span>
+          <a href="mailto:henrybru10@gmail.com">henrybru10@gmail.com</a>
+        </div>
+        <!-- PHONE / WHATSAPP NUMBER: +436769081511 -->
+        <div class="contact-item">
+          <span class="ci-icon">📞</span>
+          <a href="tel:+436769081511">+43 676 908 1511</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">💬</span>
+          <a href="https://wa.me/436769081511" target="_blank" rel="noopener" data-i18n="footer.wa">WhatsApp me</a>
+        </div>
+        <div class="contact-item" style="margin-top:8px;">
+          <span class="ci-icon">💵</span>
+          <span data-i18n="footer.cash">Cash only · Payment in person</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <!-- BUSINESS NAME in copyright — also update in TRANSLATIONS footer.copy -->
+      <p data-i18n="footer.copy">© 2025 <span class="gold">Henry's Academic Services</span>. All rights reserved.</p>
+      <p data-i18n="footer.sub">Built for students · Priced for students</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON
+     WHATSAPP NUMBER: change 1234567890 to your number below (countrycode + number, no spaces) -->
+<div class="wa-float">
+  <a href="https://wa.me/436769081511" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="wa-icon">💬</span>
+    <span class="wa-label" data-i18n="wa.label">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   EMAILJS CONFIG — paste your IDs here (see setup instructions
+   in the <head> comments at the top of this file)
+══════════════════════════════════════════════════════════════ */
+const EMAILJS_PUBLIC_KEY  = 'OqRKcXWXn-dQrX2gy';
+const EMAILJS_SERVICE_ID  = 'service_td2q5xp';
+const EMAILJS_TEMPLATE_ID = 'template_m9kbs65';
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+/* ══════════════════════════════════════════════════════════════
+   TRANSLATIONS
+   ──────────────────────────────────────────────────────────────
+   This object holds EVERY piece of visible text on the site.
+   Edit anything here — the page updates instantly on refresh.
+   The "en" block is English, the "de" block is German.
+   Keys that end in -html may contain HTML tags (<strong>, <br/>).
+══════════════════════════════════════════════════════════════ */
+const TRANSLATIONS = {
+  en: {
+    /* ── Navbar ── */
+    'nav.services': 'Services',
+    'nav.why':      'Why Us',
+    'nav.order':    'Order',
+    'nav.faq':      'FAQ',
+    'nav.cta':      'Place Order',
+
+    /* ── Hero ── */
+    'hero.badge':         'Student Trusted · 100% Confidential',
+    'hero.title':         'Academic Help,<br/>Done <span class="accent">Right.</span>',
+    'hero.sub':           'Professional presentations, essays, assignments and more — delivered fast, discreetly, and at a price that makes sense for students.',
+    'hero.btn1':          'Place an Order',
+    'hero.btn2':          'See Services',
+    'hero.stat1.num':     '48h',
+    'hero.stat1.label':   'Average turnaround',
+    'hero.stat2.num':     '100%',
+    'hero.stat2.label':   'Confidential',
+    'hero.stat3.num':     'Cash',
+    'hero.stat3.label':   'Only payment method',
+
+    /* ── Services ── */
+    'services.label': 'What I Offer',
+    'services.title': 'Services',
+    'services.sub':   "From a last-minute essay to a polished presentation — I handle it so you don't have to.",
+    's1.name': 'Presentations',
+    's1.desc': 'Clean, well-structured slides with proper layout, visuals and speaker notes. PowerPoint or Google Slides.',
+    's1.tag':  'PowerPoint · Slides',
+    's2.name': 'Essays & Reports',
+    's2.desc': 'Well-researched, properly formatted essays and written reports across all subjects and formats.',
+    's2.tag':  'MLA · APA · Chicago',
+    's3.name': 'Assignments',
+    's3.desc': 'Worksheets, reading responses, short-answer tasks and general classwork completed thoroughly and on time.',
+    's3.tag':  'Any Subject',
+    's4.name': 'Math Help',
+    's4.desc': 'Step-by-step worked solutions for problem sets, test prep and homework from Algebra to Calculus.',
+    's4.tag':  'Algebra · Calculus · Stats',
+    's5.name': 'Other',
+    's5.desc': "Need something that doesn't fit the list? Reach out — if I can handle it, I will.",
+    's5.tag':  'Ask Me',
+
+    /* ── Why ── */
+    'why.label': 'Why Choose Me',
+    'why.title': 'The smartest way<br/>to handle your workload.',
+    'why.p1.title': 'Fast Turnaround',
+    'why.p1.text':  "Most orders are completed within 24–48 hours. Need it sooner? Select Urgent and I'll prioritise your order.",
+    'why.p2.title': 'Quality Work',
+    'why.p2.text':  "Every piece is done carefully — no sloppy copy-paste. You get something you're genuinely proud to hand in.",
+    'why.p3.title': 'Completely Confidential',
+    'why.p3.text':  'Your name, your order, your details — stay between us. No gossip, no receipts, no traces.',
+    'why.p4.title': 'Affordable Pricing',
+    /* PRICING (English): add your prices here */
+    'why.p4.text':  'Priced for students, not corporations. Fair prices with no hidden fees. Cash only, always.',
+    'why.testimonial':        "Handed in a presentation I never would've had time to make myself. The slides looked genuinely professional and I got a great mark. Totally worth it.",
+    /* TESTIMONIAL AUTHOR: update when you have a real one */
+    'why.testimonial.author': '— A classmate, 8th grade',
+
+    /* ── Order form ── */
+    'order.label': 'Place an Order',
+    'order.title': 'Ready to get started?',
+    'order.sub':   "Fill in the form and I'll get back to you as soon as possible to confirm your order and arrange payment.",
+    'cash.title':  'Cash Only — No Exceptions',
+    'cash.text':   '<strong>All payments are in cash.</strong> I do not accept bank transfers, PayPal, Venmo, EFT, or any other payment method. Payment is arranged in person after order confirmation.',
+    'form.name.label':       'Full Name',
+    'form.name.placeholder': 'Your full name',
+    'form.grade.label':       'Grade / Class',
+    'form.grade.placeholder': 'e.g. 8A',
+    'form.service.label':    'Service Category',
+    'form.service.default':  'Select a service…',
+    'form.service.opt1':     'Presentation',
+    'form.service.opt2':     'Assignment',
+    'form.service.opt3':     'Essay',
+    'form.service.opt4':     'Math Help',
+    'form.service.opt5':     'Other',
+    'form.subject.label':       'Subject',
+    'form.subject.placeholder': 'e.g. History, Chemistry, German',
+    'form.desc.label':       'Description',
+    'form.desc.placeholder': 'Describe exactly what you need — topic, length, format, any special instructions…',
+    'form.deadline.label':       'Deadline (DD.MM.YYYY)',
+    'form.deadline.placeholder': 'DD.MM.YYYY',
+    'form.deadline.hint':        'Format: day.month.year — e.g. 25.06.2025',
+    'form.deadline.invalid':     'Please enter a valid date in DD.MM.YYYY format.',
+    'form.priority.label':        'Priority',
+    'form.priority.normal':       'Normal',
+    /* PRICING (EN, Normal): e.g. 'Standard · from €5' */
+    'form.priority.normal.note':  'Standard price',
+    'form.priority.urgent':       'Urgent',
+    /* PRICING (EN, Urgent): e.g. 'Rush fee +€3' */
+    'form.priority.urgent.note':  'Higher price · faster',
+    'form.check':   '<strong>I understand that payment is in cash only.</strong> I agree to pay in cash in person — no digital payments will be accepted.',
+    'form.submit':  'Send Order Request →',
+    'form.sending': 'Sending…',
+    'form.success': "✅ Order received! I'll be in touch soon to confirm details and arrange payment.",
+    'form.error':   '❌ Something went wrong. Please try again or contact me directly.',
+
+    /* ── FAQ ── */
+    'faq.label': 'Got Questions?',
+    'faq.title': 'Frequently Asked',
+    'faq.q1': 'How do I pay?',
+    'faq.a1': "<strong>Cash only — no exceptions.</strong> After you submit your order I'll confirm the details and give you a price. Payment is made in person, in cash, before or on delivery. I do not accept bank transfers, EFT, PayPal, Venmo, or any other method.",
+    'faq.q2': 'How long does it take?',
+    'faq.a2': "Most standard orders are completed within <strong>24–48 hours</strong>. Larger or more complex work (long essays, detailed presentations) may take up to 72 hours. If you select <strong>Urgent</strong>, your order jumps the queue — same-day or next-day delivery is often possible, depending on workload. Always include your deadline so I can plan accordingly.",
+    'faq.q3': 'Is it confidential?',
+    'faq.a3': "<strong>Completely.</strong> Your name, class, and order details are never shared with anyone. I don't keep records that can be traced back to you, and I don't discuss orders with other students. What you order stays between us.",
+    'faq.q4': "What if I need something not on the list?",
+    'faq.a4': "Select <strong>Other</strong> in the service category and describe what you need in the description box — or reach out directly via WhatsApp. If it's something I can handle, I'll confirm and give you a quote. I'm flexible on what counts as \"academic work\", so it's always worth asking.",
+
+    /* ── Footer ── */
+    'footer.tagline': 'Professional academic assistance for students. Fast, confidential, and priced fairly.',
+    'footer.links':   'Quick Links',
+    'footer.contact': 'Contact',
+    'footer.wa':      'WhatsApp me',
+    'footer.cash':    'Cash only · Payment in person',
+    /* BUSINESS NAME in copyright: update if you rename the business */
+    'footer.copy': '© 2025 <span class="gold">Henry\'s Academic Services</span>. All rights reserved.',
+    'footer.sub':  'Built for students · Priced for students',
+
+    /* ── WhatsApp float ── */
+    'wa.label': 'Chat on WhatsApp',
+  },
+
+  de: {
+    /* ── Navbar ── */
+    'nav.services': 'Angebote',
+    'nav.why':      'Warum ich?',
+    'nav.order':    'Bestellen',
+    'nav.faq':      'FAQ',
+    'nav.cta':      'Jetzt bestellen',
+
+    /* ── Hero ── */
+    'hero.badge':       'Von Schülern empfohlen · 100% diskret',
+    'hero.title':       'Schularbeiten,<br/>richtig <span class="accent">erledigt.</span>',
+    'hero.sub':         'Professionelle Präsentationen, Aufsätze, Hausaufgaben und mehr — schnell, diskret und zu fairen Preisen.',
+    'hero.btn1':        'Jetzt bestellen',
+    'hero.btn2':        'Angebote ansehen',
+    'hero.stat1.num':   '48h',
+    'hero.stat1.label': 'Durchschnittliche Lieferzeit',
+    'hero.stat2.num':   '100%',
+    'hero.stat2.label': 'Diskret & vertraulich',
+    'hero.stat3.num':   'Bar',
+    'hero.stat3.label': 'Nur Barzahlung',
+
+    /* ── Services ── */
+    'services.label': 'Mein Angebot',
+    'services.title': 'Leistungen',
+    'services.sub':   'Von der kurzfristigen Hausaufgabe bis zur ausgefeilten Präsentation — ich erledige es für dich.',
+    's1.name': 'Präsentationen',
+    's1.desc': 'Saubere, gut strukturierte Folien mit passendem Layout, Grafiken und Sprechernotizen. PowerPoint oder Google Slides.',
+    's1.tag':  'PowerPoint · Slides',
+    's2.name': 'Aufsätze & Berichte',
+    's2.desc': 'Gut recherchierte, korrekt formatierte Aufsätze und Berichte in allen Fächern und Formaten.',
+    's2.tag':  'MLA · APA · Chicago',
+    's3.name': 'Hausaufgaben & Aufgaben',
+    's3.desc': 'Arbeitsblätter, Leseaufgaben, Kurzantworten und allgemeine Schularbeiten — gründlich und pünktlich erledigt.',
+    's3.tag':  'Alle Fächer',
+    's4.name': 'Mathe-Hilfe',
+    's4.desc': 'Schritt-für-Schritt-Lösungen für Aufgaben, Prüfungsvorbereitung und Hausaufgaben von Algebra bis Analysis.',
+    's4.tag':  'Algebra · Analysis · Statistik',
+    's5.name': 'Sonstiges',
+    's5.desc': 'Brauchst du etwas, das nicht auf der Liste steht? Melde dich — wenn ich es erledigen kann, mache ich es.',
+    's5.tag':  'Frag mich',
+
+    /* ── Why ── */
+    'why.label': 'Warum ich?',
+    'why.title': 'Der clevere Weg,<br/>deine Schularbeit zu erledigen.',
+    'why.p1.title': 'Schnelle Lieferung',
+    'why.p1.text':  'Die meisten Aufträge werden innerhalb von 24–48 Stunden erledigt. Noch schneller? Wähle „Dringend" und ich priorisiere deinen Auftrag.',
+    'why.p2.title': 'Qualitätsarbeit',
+    'why.p2.text':  'Jede Arbeit wird sorgfältig erstellt — kein schlechtes Copy-Paste. Du bekommst etwas, das du wirklich gern abgibst.',
+    'why.p3.title': 'Vollständig diskret',
+    'why.p3.text':  'Dein Name, dein Auftrag, deine Daten — bleiben unter uns. Kein Gerede, keine Belege, keine Spuren.',
+    'why.p4.title': 'Faire Preise',
+    /* PRICING (German): add your prices here */
+    'why.p4.text':  'Preise für Schüler, nicht für Konzerne. Faire Preise ohne versteckte Gebühren. Immer nur bar.',
+    'why.testimonial':        'Ich habe eine Präsentation abgegeben, die ich selbst nie rechtzeitig fertig gestellt hätte. Die Folien sahen wirklich professionell aus und ich habe eine super Note bekommen. Absolut die richtige Entscheidung.',
+    /* TESTIMONIAL AUTHOR (German) */
+    'why.testimonial.author': '— Ein Mitschüler, 8. Klasse',
+
+    /* ── Order form ── */
+    'order.label': 'Auftrag erteilen',
+    'order.title': 'Bereit loszulegen?',
+    'order.sub':   'Füll das Formular aus und ich melde mich so schnell wie möglich, um deinen Auftrag zu bestätigen.',
+    'cash.title':  'Nur Bargeld — keine Ausnahmen',
+    'cash.text':   '<strong>Alle Zahlungen erfolgen in bar.</strong> Ich akzeptiere keine Überweisungen, PayPal, Venmo, EFT oder andere Zahlungsmethoden. Die Zahlung erfolgt persönlich nach Auftragsbestätigung.',
+    'form.name.label':       'Vollständiger Name',
+    'form.name.placeholder': 'Dein vollständiger Name',
+    'form.grade.label':       'Klasse / Kurs',
+    'form.grade.placeholder': 'z.B. 8A',
+    'form.service.label':    'Leistungskategorie',
+    'form.service.default':  'Leistung auswählen…',
+    'form.service.opt1':     'Präsentation',
+    'form.service.opt2':     'Hausaufgabe',
+    'form.service.opt3':     'Aufsatz',
+    'form.service.opt4':     'Mathe-Hilfe',
+    'form.service.opt5':     'Sonstiges',
+    'form.subject.label':       'Fach',
+    'form.subject.placeholder': 'z.B. Geschichte, Chemie, Englisch',
+    'form.desc.label':       'Beschreibung',
+    'form.desc.placeholder': 'Beschreibe genau, was du brauchst — Thema, Umfang, Format, besondere Anforderungen…',
+    'form.deadline.label':       'Abgabetermin (TT.MM.JJJJ)',
+    'form.deadline.placeholder': 'TT.MM.JJJJ',
+    'form.deadline.hint':        'Format: Tag.Monat.Jahr — z.B. 25.06.2025',
+    'form.deadline.invalid':     'Bitte gib ein gültiges Datum im Format TT.MM.JJJJ ein.',
+    'form.priority.label':        'Priorität',
+    'form.priority.normal':       'Normal',
+    /* PRICING (DE, Normal) */
+    'form.priority.normal.note':  'Standardpreis',
+    'form.priority.urgent':       'Dringend',
+    /* PRICING (DE, Urgent) */
+    'form.priority.urgent.note':  'Höherer Preis · schneller',
+    'form.check':   '<strong>Ich verstehe, dass die Zahlung nur in bar erfolgt.</strong> Ich erkläre mich damit einverstanden, persönlich in bar zu zahlen — digitale Zahlungen werden nicht akzeptiert.',
+    'form.submit':  'Bestellung absenden →',
+    'form.sending': 'Wird gesendet…',
+    'form.success': '✅ Bestellung erhalten! Ich melde mich bald, um die Details zu bestätigen und die Zahlung zu vereinbaren.',
+    'form.error':   '❌ Etwas ist schiefgelaufen. Bitte versuche es erneut oder kontaktiere mich direkt.',
+
+    /* ── FAQ ── */
+    'faq.label': 'Noch Fragen?',
+    'faq.title': 'Häufig gestellte Fragen',
+    'faq.q1': 'Wie bezahle ich?',
+    'faq.a1': '<strong>Nur Bargeld — keine Ausnahmen.</strong> Nachdem du deinen Auftrag abgeschickt hast, bestätige ich die Details und nenne dir einen Preis. Die Zahlung erfolgt persönlich, in bar, vor oder bei der Lieferung. Ich akzeptiere keine Überweisungen, EFT, PayPal, Venmo oder andere Methoden.',
+    'faq.q2': 'Wie lange dauert es?',
+    'faq.a2': 'Die meisten Standardaufträge werden innerhalb von <strong>24–48 Stunden</strong> erledigt. Größere oder komplexere Arbeiten können bis zu 72 Stunden dauern. Bei <strong>Dringend</strong> springt dein Auftrag vor — Same-Day oder Next-Day-Lieferung ist oft möglich. Gib immer deinen Abgabetermin an.',
+    'faq.q3': 'Ist es vertraulich?',
+    'faq.a3': '<strong>Vollständig.</strong> Dein Name, deine Klasse und deine Auftragsdetails werden niemals geteilt. Ich führe keine Aufzeichnungen, die auf dich zurückgeführt werden könnten. Was du bestellst, bleibt unter uns.',
+    'faq.q4': 'Was, wenn ich etwas brauche, das nicht auf der Liste steht?',
+    'faq.a4': 'Wähle <strong>Sonstiges</strong> in der Leistungskategorie und beschreibe, was du brauchst — oder melde dich direkt per WhatsApp. Wenn ich es erledigen kann, bestätige ich und nenne dir einen Preis. Ich bin flexibel, also lohnt es sich immer zu fragen.',
+
+    /* ── Footer ── */
+    'footer.tagline': 'Professionelle Schulhilfe für Schüler. Schnell, diskret und fair.',
+    'footer.links':   'Schnellzugriff',
+    'footer.contact': 'Kontakt',
+    'footer.wa':      'WhatsApp schreiben',
+    'footer.cash':    'Nur bar · Zahlung persönlich',
+    /* BUSINESS NAME in copyright (German) */
+    'footer.copy': '© 2025 <span class="gold">Henry\'s Academic Services</span>. Alle Rechte vorbehalten.',
+    'footer.sub':  'Für Schüler gemacht · Fair berechnet',
+
+    /* ── WhatsApp float ── */
+    'wa.label': 'Per WhatsApp schreiben',
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   LANGUAGE ENGINE
+══════════════════════════════════════════════════════════════ */
+let currentLang = 'en';
+
+function applyLang(lang) {
+  const t = TRANSLATIONS[lang];
+  document.getElementById('htmlRoot').lang = lang;
+
+  // Plain text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  // HTML nodes (contain tags like <strong>, <br/>, <span>)
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // Input / textarea placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+
+  // Select options
+  document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-opt');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  // Update toggle button label (switch to opposite language)
+  const nextLang  = lang === 'en' ? 'de' : 'en';
+  const nextFlag  = lang === 'en' ? '🇩🇪' : '🇬🇧';
+  const nextLabel = lang === 'en' ? 'Deutsch' : 'English';
+  ['langFlag','langFlagMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = nextFlag;
+  });
+  ['langLabel','langLabelMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = nextLabel;
+  });
+
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+}
+
+function toggleLang() {
+  applyLang(currentLang === 'en' ? 'de' : 'en');
+}
+
+// On load, use saved preference or default to English
+applyLang(localStorage.getItem('lang') || 'en');
+
+/* ══════════════════════════════════════════════════════════════
+   NAVBAR — scroll effect + mobile burger
+══════════════════════════════════════════════════════════════ */
+const navbar   = document.getElementById('navbar');
+const burger   = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  // Show language toggle inside mobile menu when open
+  document.querySelector('.lang-li-mobile').style.display =
+    navLinks.classList.contains('open') ? 'block' : 'none';
+});
+
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    document.querySelector('.lang-li-mobile').style.display = 'none';
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════════════════ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ══════════════════════════════════════════════════════════════
+   FAQ ACCORDION
+══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item   = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   DATE FIELD — auto-insert dots as user types (DD.MM.YYYY)
+══════════════════════════════════════════════════════════════ */
+const deadlineInput = document.getElementById('deadline');
+
+deadlineInput.addEventListener('input', (e) => {
+  let v = e.target.value.replace(/[^\d]/g, ''); // digits only
+  if (v.length > 8) v = v.slice(0, 8);
+  if (v.length >= 5)      v = v.slice(0,2) + '.' + v.slice(2,4) + '.' + v.slice(4);
+  else if (v.length >= 3) v = v.slice(0,2) + '.' + v.slice(2);
+  e.target.value = v;
+});
+
+function parseEUDate(str) {
+  // Returns { valid: bool, iso: 'YYYY-MM-DD', display: 'DD.MM.YYYY' }
+  const m = str.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!m) return { valid: false };
+  const [, dd, mm, yyyy] = m;
+  const d = new Date(`${yyyy}-${mm}-${dd}`);
+  if (isNaN(d.getTime())) return { valid: false };
+  // Ensure no past dates
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (d < today) return { valid: false, past: true };
+  return { valid: true, iso: `${yyyy}-${mm}-${dd}`, display: str };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ORDER FORM SUBMISSION
+══════════════════════════════════════════════════════════════ */
+const form       = document.getElementById('orderForm');
+const submitBtn  = document.getElementById('submitBtn');
+const successMsg = document.getElementById('formSuccess');
+const errorMsg   = document.getElementById('formError');
+const cashCheck  = document.getElementById('cashCheck');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const t = TRANSLATIONS[currentLang];
+
+  successMsg.className = 'form-msg';
+  errorMsg.className   = 'form-msg';
+
+  // Validate cash checkbox
+  if (!cashCheck.checked) {
+    cashCheck.closest('.check-group').style.borderColor = 'var(--danger)';
+    cashCheck.focus();
+    return;
+  }
+  cashCheck.closest('.check-group').style.borderColor = '';
+
+  // Validate date
+  const dateResult = parseEUDate(deadlineInput.value);
+  if (!dateResult.valid) {
+    deadlineInput.style.borderColor = 'var(--danger)';
+    deadlineInput.focus();
+    // Show inline error
+    deadlineInput.nextElementSibling.textContent = t['form.deadline.invalid'];
+    deadlineInput.nextElementSibling.style.color = 'var(--danger)';
+    return;
+  }
+  deadlineInput.style.borderColor = '';
+  deadlineInput.nextElementSibling.textContent = t['form.deadline.hint'];
+  deadlineInput.nextElementSibling.style.color  = '';
+
+  // Validate other required fields
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+
+  const priority = document.querySelector('input[name="priority"]:checked').value;
+  // Send the display date (DD.MM.YYYY) in the email — readable for both EN and DE
+  const templateParams = {
+    from_name:   form.from_name.value.trim(),
+    grade:       form.grade.value.trim(),
+    service:     form.service.value,
+    subject:     form.subject.value.trim(),
+    description: form.description.value.trim(),
+    deadline:    deadlineInput.value,   // DD.MM.YYYY
+    priority:    priority,
+  };
+
+  submitBtn.disabled     = true;
+  submitBtn.textContent  = t['form.sending'];
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    successMsg.textContent = t['form.success'];
+    successMsg.className   = 'form-msg success';
+    form.reset();
+    document.getElementById('priNormal').checked = true;
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    errorMsg.textContent = t['form.error'];
+    errorMsg.className   = 'form-msg error';
+  } finally {
+    submitBtn.disabled    = false;
+    submitBtn.textContent = t['form.submit'];
+  }
+});
+
+</script>
+</body>
+</html>
